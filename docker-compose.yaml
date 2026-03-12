@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+
+  api:
+    image: taskflow-app:v1
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    networks:
+      - taskflow-net
+    ports:
+      - "5000-5002:5000"
+  redis:
+    image: redis:7-alpine
+    networks:
+      - taskflow-net
+
+networks:
+  taskflow-net:
+    driver: bridge
